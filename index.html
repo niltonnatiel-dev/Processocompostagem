@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receita 01 — do caminhão ao composto | Agropecuária Lagoa do João</title>
+<style>
+:root{--verde:#1E3D2B;--verde2:#2F5D42;--cinza:#F5F5F5;--linha:#DDE3DD;--texto:#16211A;--fraco:#6B7A6F;--ok:#1F7A45;--alerta:#B3261E;--amarelo:#B47400}
+*{box-sizing:border-box}
+body{margin:0;background:#FBFAF7;color:var(--texto);font:16px/1.55 Arial,Helvetica,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+header.topo{border-bottom:3px solid var(--verde);padding-bottom:16px;margin-bottom:22px}
+.marca{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fraco)}
+h1{font-size:clamp(24px,3.4vw,38px);line-height:1.1;margin:6px 0 8px;color:var(--verde)}
+.sub{color:var(--fraco);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 14px}
+.kpi span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fraco)}
+.kpi b{font-size:26px;color:var(--verde)}
+.kpi small{font-size:12px;color:var(--fraco)}
+section{margin:30px 0}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde);border-bottom:1px solid var(--linha);padding-bottom:8px;margin:0 0 14px}
+.escala{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.escala input[type=range]{width:100%;accent-color:var(--verde)}
+.escala .n{font-size:30px;font-weight:bold;color:var(--verde);line-height:1}
+.escala .n small{font-size:12px;font-weight:normal;color:var(--fraco);display:block;letter-spacing:.1em}
+.fluxo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.etapa{position:relative;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 14px 12px;cursor:pointer;text-align:left;transition:transform .16s,border-color .16s,box-shadow .16s;font:inherit;color:inherit}
+.etapa:hover{transform:translateY(-2px);border-color:var(--verde2);box-shadow:0 6px 18px rgba(30,61,43,.09)}
+.etapa.ativa{border-color:var(--verde);box-shadow:0 0 0 2px rgba(30,61,43,.16)}
+.etapa .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;font-weight:bold;margin-bottom:8px}
+.etapa h3{font-size:15px;margin:0 0 4px;color:var(--verde)}
+.etapa p{margin:0;font-size:13px;color:var(--fraco)}
+.etapa .tag{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--cinza);border-radius:20px;padding:3px 9px;color:var(--verde2)}
+
+.diagrama{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 8px 4px;overflow-x:auto}
+.diagrama svg{display:block;width:100%;height:auto;min-width:720px}
+.diagrama text{font-family:Arial,Helvetica,sans-serif}
+.no{cursor:pointer}
+.no:hover rect.caixa{stroke:var(--verde2);filter:drop-shadow(0 4px 10px rgba(30,61,43,.12))}
+.no.ativo rect.caixa{stroke:var(--verde);stroke-width:2.4;fill:#F3F7F4}
+.dica{font-size:12px;color:var(--fraco);margin:8px 2px 0}
+.detalhe{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:14px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:18px}
+.card h3{margin:0 0 10px;color:var(--verde);font-size:18px}
+.card dl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;margin:0;font-size:14px}
+.card dt{color:var(--fraco);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.card dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{padding:8px 10px;border-bottom:1px solid var(--linha);text-align:left}
+th{background:var(--verde);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+tbody tr:nth-child(even){background:var(--cinza)}
+tfoot td{font-weight:bold;background:#fff;border-top:2px solid var(--verde)}
+.timeline{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px}
+.autos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.auto{background:#fff;border:1px solid var(--linha);border-left:4px solid var(--verde);border-radius:8px;padding:12px 14px}
+.auto b{display:block;font-size:14px;color:var(--verde);margin-bottom:4px}
+.auto p{margin:0;font-size:13px;color:var(--fraco)}
+.nota{background:#FFF8E6;border:1px solid #EBD9A6;border-radius:10px;padding:14px 16px;font-size:14px}
+footer{margin-top:34px;border-top:1px solid var(--linha);padding-top:14px;font-size:12px;color:var(--fraco)}
+@media(max-width:900px){.fluxo{grid-template-columns:repeat(2,1fr)}.detalhe{grid-template-columns:1fr}.escala{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topo">
+  <div class="marca">Agropecuária Lagoa do João · CompostWise</div>
+  <h1>Receita 01 — do caminhão ao composto</h1>
+  <p class="sub">Simulação do processo por batelada. Clique em qualquer etapa para ver o que fazer, quem responde e o que o sistema cobra sozinho.</p>
+  <div class="kpis">
+    <div class="kpi"><span>Por caminhão</span><b id="kTon">13,04</b><small>toneladas</small></div>
+    <div class="kpi"><span>Conchas</span><b id="kCon">18,81</b><small>de 1,8 m³</small></div>
+    <div class="kpi"><span>Composto pronto</span><b id="kComp">5,48</b><small>t · 42% da massa</small></div>
+    <div class="kpi"><span>Ciclo</span><b>90</b><small>dias até maturação</small></div>
+  </div>
+</header>
+
+<section>
+  <h2>Escala da batelada</h2>
+  <div class="escala">
+    <div>
+      <input id="range" type="range" min="1" max="20" value="1" step="1" aria-label="Número de caminhões">
+      <div class="sub" style="font-size:13px;margin-top:6px">Arraste para simular mais caminhões. Tudo abaixo recalcula na hora.</div>
+    </div>
+    <div class="n" style="text-align:right"><span id="nCam">1</span><small id="nCamRot">caminhão</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>Fluxo do processo</h2>
+  <div class="diagrama"><svg id="fluxo" viewBox="0 0 1000 404" role="img" aria-label="Fluxograma das oito etapas da Receita 01"></svg></div>
+    <p class="dica">Clique em qualquer etapa do fluxograma para ver quem faz, quanto e qual automação vigia.</p>
+  <div class="detalhe">
+    <div class="card" id="painel"></div>
+    <div class="card">
+      <h3>Insumos desta batelada</h3>
+      <table id="tabela">
+        <thead><tr><th>Insumo</th><th>Conchas</th><th>kg</th><th>% blend</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <p class="sub" style="font-size:12px;margin:10px 0 0">EM-1 F02 entra em litros, diluído em água de umectação.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Linha do tempo do ciclo</h2>
+  <div class="timeline">
+    <svg viewBox="0 0 900 120" width="100%" role="img" aria-label="Linha do tempo de 90 dias">
+      <line x1="20" y1="70" x2="880" y2="70" stroke="#DDE3DD" stroke-width="10" stroke-linecap="round"/>
+      <line x1="20" y1="70" x2="260" y2="70" stroke="#1E3D2B" stroke-width="10" stroke-linecap="round"/>
+      <line x1="260" y1="70" x2="470" y2="70" stroke="#B47400" stroke-width="10"/>
+      <line x1="470" y1="70" x2="600" y2="70" stroke="#2F5D42" stroke-width="10"/>
+      <line x1="600" y1="70" x2="880" y2="70" stroke="#8FAE9B" stroke-width="10" stroke-linecap="round"/>
+      <text x="20" y="45" font-size="12" fill="#6B7A6F">D0 montagem</text>
+      <text x="265" y="45" font-size="12" fill="#B47400">D10 termofílica</text>
+      <text x="475" y="45" font-size="12" fill="#2F5D42">D30 queda</text>
+      <text x="605" y="45" font-size="12" fill="#6B7A6F">D45 maturação</text>
+      <text x="795" y="45" font-size="12" fill="#1E3D2B">D90 pronto</text>
+      <text x="20" y="98" font-size="12" fill="#6B7A6F">55 a 70 °C · viragem a cada 7 dias · umidade 50 a 60%</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>Automações ligadas a este processo</h2>
+  <div class="autos">
+    <div class="auto"><b>Temperatura acima de 70 °C</b><p>O sistema dispara alerta de viragem no mesmo dia e registra no histórico da leira.</p></div>
+    <div class="auto"><b>Umidade fora de 50 a 60%</b><p>Abaixo, pede umectação; acima, pede fibra seca. O apontamento fica amarrado à batelada.</p></div>
+    <div class="auto"><b>Viragem vencida em 7 dias</b><p>Entra na agenda do operador como tarefa do dia, com a leira e o horário previsto.</p></div>
+    <div class="auto"><b>Estoque abaixo do mínimo</b><p>Antes de liberar nova batelada, o sistema confere insumo por insumo e bloqueia o que faltar.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Ponto de atenção desta receita</h2>
+  <div class="nota">
+    Na Receita 01 a massa orgânica fica em <b>44,4%</b> e a fibra em <b>41,1%</b>, o que dá <b>52% de orgânico contra 48% de fibra</b>. A literatura pede 60/40, então esta receita trabalha com mais fibra que o ideal. Não é erro: é o que segura a umidade do lodo. Só não espere aquecimento tão forte quanto uma leira 60/40.
+  </div>
+</section>
+
+<footer>
+  Fonte: CompostWise · Receita 01 (18,81 conchas · 13,04 t por caminhão). Perda de massa de 58% e de volume de 56% em 120 dias, conforme literatura. Documento de simulação operacional · 08/12/2026.
+</footer>
+</div>
+
+<script>
+var RECEITA = {
+  nome: 'Receita 01',
+  itens: [
+    {n:'Esterco de gado', conchas:1.5, kg:3100, pct:25.00},
+    {n:'Resíduo lagoa frigorífico', conchas:1.5, kg:2130, pct:16.32},
+    {n:'Pó de rocha vulcano', conchas:0.8, kg:2010, pct:15.42},
+    {n:'Resíduo de cocho', conchas:1.0, kg:410, pct:3.11},
+    {n:'Silagem capiaçu', conchas:14.0, kg:5360, pct:41.12},
+    {n:'Primaz', conchas:0.0141, kg:30, pct:0.23}
+  ],
+  em1: 10,
+  totalKg: 13040,
+  totalConchas: 18.81,
+  perdaMassa: 0.58,
+  perdaVolume: 0.56
+};
+
+var ETAPAS = [
+  {id:1, t:'Requisição de insumos', r:'Confere estoque e separa por batelada', tag:'D-2',
+   quem:'Almoxarifado e supervisor de pátio',
+   quanto:'18,81 conchas e 10 L de EM-1 por caminhão',
+   criterio:'Nenhum insumo abaixo do mínimo. Se faltar, a batelada não é liberada.',
+   auto:'O sistema baixa o estoque no lançamento e avisa quando cruza o mínimo.'},
+  {id:2, t:'Pesagem e recebimento', r:'Peso real contra peso previsto', tag:'D-1',
+   quem:'Operador de balança',
+   quanto:'13.040 kg previstos por caminhão',
+   criterio:'Tolerância de 5% para mais ou para menos. Acima disso, refazer a conferência.',
+   auto:'O peso lançado substitui o previsto e recalcula o custo por tonelada.'},
+  {id:3, t:'Transporte e descarga', r:'Caminhão báscula até o pátio', tag:'D0 manhã',
+   quem:'Motorista e operador de máquinas',
+   quanto:'1 viagem por batelada, cerca de 33,9 m³',
+   criterio:'Descarga no pátio limpo, sem mistura com leira em maturação.',
+   auto:'O apontamento amarra a viagem à batelada e ao horário de chegada.'},
+  {id:4, t:'Montagem em camadas', r:'Ordem do blend, capiaçu como base', tag:'D0',
+   quem:'Operador de pá carregadeira',
+   quanto:'Capiaçu 41,1% · esterco 25% · lodo 16,3% · pó de rocha 15,4% · cocho 3,1%',
+   criterio:'Camadas alternadas, leira de 1,5 a 1,8 m de altura e base de 3,5 a 4 m.',
+   auto:'O sistema guarda a ordem do blend e a proporção real montada, para comparar com a receita.'},
+  {id:5, t:'Umectação e inoculação', r:'EM-1 diluído em água', tag:'D0 tarde',
+   quem:'Operador de campo',
+   quanto:'10 L de EM-1 por caminhão, diluídos',
+   criterio:'Umidade final entre 50 e 60%. Teste do punho: aperta e escorre pouca água.',
+   auto:'Se a umidade medida sair da faixa, o sistema pede correção na hora.'},
+  {id:6, t:'Monitoramento em 9 pontos', r:'Temperatura e umidade', tag:'D1 a D90',
+   quem:'Analista de qualidade',
+   quanto:'9 leituras por leira: início, meio e fim, em três alturas',
+   criterio:'Temperatura entre 55 e 70 °C nas duas primeiras semanas.',
+   auto:'Leitura acima de 70 °C dispara alerta de viragem no mesmo dia.'},
+  {id:7, t:'Viragem', r:'A cada 7 dias', tag:'semanal',
+   quem:'Operador de máquinas',
+   quanto:'1 viragem por semana, 13 viragens no ciclo',
+   criterio:'Leira homogênea, sem torrão e sem cheiro de amônia.',
+   auto:'Viragem vencida entra na agenda do dia como tarefa pendente.'},
+  {id:8, t:'Maturação e peneiramento', r:'Composto pronto para uso', tag:'D90 a D120',
+   quem:'Analista de qualidade e pátio',
+   quanto:'5,48 t por batelada, 42% da massa inicial',
+   criterio:'C/N igual ou abaixo de 14:1, umidade até 50%, sem odor.',
+   auto:'O sistema fecha a leira, calcula o rendimento e libera o composto no estoque.'}
+];
+
+function fmt(n, d){ return n.toLocaleString('pt-BR',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+
+var selecionada = 4;
+
+function desenharFluxo(){
+  var svg = document.getElementById('fluxo');
+  var W = 200, H = 118, xs = [20,270,520,770], ys = [34,250];
+  var partes = ['<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8FA396"/></marker></defs>'];
+
+  function quebra(txt, max){
+    var pal = txt.split(' '), linhas = [], atual = '';
+    pal.forEach(function(p){
+      if((atual + ' ' + p).trim().length > max){ linhas.push(atual.trim()); atual = p; }
+      else { atual = (atual + ' ' + p).trim(); }
+    });
+    if(atual) linhas.push(atual.trim());
+    return linhas.slice(0,2);
+  }
+
+  ETAPAS.forEach(function(e, i){
+    var col = i % 4, lin = Math.floor(i / 4);
+    var x = xs[col], y = ys[lin];
+    var ativo = (e.id === selecionada);
+    var g = ['<g class="no' + (ativo ? ' ativo' : '') + '" data-etapa="' + e.id + '" tabindex="0" role="button" aria-label="Etapa ' + e.id + ': ' + e.t + '">'];
+    g.push('<rect class="caixa" x="' + x + '" y="' + y + '" width="' + W + '" height="' + H + '" rx="10" fill="#fff" stroke="#DDE3DD" stroke-width="1.2"/>');
+    g.push('<circle cx="' + (x+22) + '" cy="' + (y+22) + '" r="11" fill="#1E3D2B"/>');
+    g.push('<text x="' + (x+22) + '" y="' + (y+26) + '" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">' + e.id + '</text>');
+    var linhas = quebra(e.t, 21);
+    linhas.forEach(function(l, k){
+      g.push('<text x="' + (x+42) + '" y="' + (y+27+k*15) + '" font-size="13.5" font-weight="bold" fill="#1E3D2B">' + l + '</text>');
+    });
+    var base = y + 27 + (linhas.length-1)*15;
+    g.push('<text x="' + (x+16) + '" y="' + (base+26) + '" font-size="11" fill="#6B7A6F">' + quebra(e.r, 30)[0] + '</text>');
+    g.push('<rect x="' + (x+16) + '" y="' + (y+H-30) + '" width="' + Math.min(150, 12+e.tag.length*6.6) + '" height="18" rx="9" fill="#F5F5F5"/>');
+    g.push('<text x="' + (x+24) + '" y="' + (y+H-17) + '" font-size="10.5" fill="#2F5D42">' + e.tag + '</text>');
+    g.push('<title>' + e.t + ' — ' + e.quem + '</title>');
+    g.push('</g>');
+    partes.push(g.join(''));
+  });
+
+  // setas horizontais
+  function seta(x1,y1,x2,y2){
+    return '<path d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '" stroke="#8FA396" stroke-width="1.4" fill="none" marker-end="url(#seta)"/>';
+  }
+  partes.push(seta(220, 93, 262, 93));
+  partes.push(seta(470, 93, 512, 93));
+  partes.push(seta(720, 93, 762, 93));
+  partes.push(seta(220, 309, 262, 309));
+  partes.push(seta(470, 309, 512, 309));
+  partes.push(seta(720, 309, 762, 309));
+  // retorno da etapa 4 para a 5
+  partes.push('<path d="M970,93 L992,93 L992,196 L120,196 L120,242" stroke="#8FA396" stroke-width="1.4" fill="none" marker-end="url(#seta)" stroke-dasharray="5 4"/>');
+  partes.push('<text x="556" y="188" font-size="10" fill="#8FA396" text-anchor="middle">fim da montagem, início do ciclo de 90 dias</text>');
+
+  svg.innerHTML = partes.join('');
+
+  Array.prototype.forEach.call(svg.querySelectorAll('.no'), function(n){
+    function escolhe(){ selecionada = parseInt(n.getAttribute('data-etapa'), 10); desenharFluxo(); desenharPainel(); }
+    n.addEventListener('click', escolhe);
+    n.addEventListener('keydown', function(ev){ if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); escolhe(); } });
+  });
+}
+
+function desenharPainel(){
+  var e = ETAPAS.filter(function(x){ return x.id === selecionada; })[0];
+  document.getElementById('painel').innerHTML =
+    '<h3>Etapa ' + e.id + ' — ' + e.t + '</h3>' +
+    '<dl>' +
+    '<dt>Quem faz</dt><dd>' + e.quem + '</dd>' +
+    '<dt>Quanto</dt><dd>' + e.quanto + '</dd>' +
+    '<dt>Critério</dt><dd>' + e.criterio + '</dd>' +
+    '<dt>Automação</dt><dd>' + e.auto + '</dd>' +
+    '</dl>';
+}
+
+function desenharTabela(cam){
+  var tb = document.querySelector('#tabela tbody');
+  var tf = document.querySelector('#tabela tfoot');
+  tb.innerHTML = '';
+  RECEITA.itens.forEach(function(i){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + i.n + '</td><td>' + fmt(i.conchas * cam, i.conchas * cam < 1 ? 4 : 2) + '</td><td>' + fmt(i.kg * cam, 0) + '</td><td>' + fmt(i.pct, 2) + '%</td>';
+    tb.appendChild(tr);
+  });
+  var tr2 = document.createElement('tr');
+  tr2.innerHTML = '<td>EM-1 F02</td><td>—</td><td>' + fmt(RECEITA.em1 * cam, 0) + ' L</td><td>—</td>';
+  tb.appendChild(tr2);
+  tf.innerHTML = '<tr><td>Total</td><td>' + fmt(RECEITA.totalConchas * cam, 2) + '</td><td>' + fmt(RECEITA.totalKg * cam, 0) + '</td><td>100%</td></tr>';
+}
+
+function desenharKpis(cam){
+  var massa = RECEITA.totalKg * cam / 1000;
+  var composto = massa * (1 - RECEITA.perdaMassa);
+  document.getElementById('kTon').textContent = fmt(massa, 2);
+  document.getElementById('kCon').textContent = fmt(RECEITA.totalConchas * cam, 2);
+  document.getElementById('kComp').textContent = fmt(composto, 2);
+  document.getElementById('nCam').textContent = cam;
+  document.getElementById('nCamRot').textContent = cam === 1 ? 'caminhão' : 'caminhões';
+}
+
+document.getElementById('range').addEventListener('input', function(){
+  var cam = parseInt(this.value, 10);
+  desenharKpis(cam);
+  desenharTabela(cam);
+});
+
+desenharFluxo();
+desenharPainel();
+desenharTabela(1);
+desenharKpis(1);
+</script>
+</body>
+</html>
